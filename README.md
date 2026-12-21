@@ -9,6 +9,7 @@ Student Record Explorer is a responsive, browser-based student management applic
 The project demonstrates important JavaScript concepts such as functions, arrays, strings, objects, JSON handling and browser file operations through an interactive student dashboard.
 
 ---
+Live Site : https://priyeah23.github.io/STUDENT-HUB-RECORD-EXPLORER----------------------JavaScript-experiment-lab/
 
 ## ✨ Features
 

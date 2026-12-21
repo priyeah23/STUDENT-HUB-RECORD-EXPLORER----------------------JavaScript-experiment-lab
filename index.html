@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Record Explorer - a JavaScript student management and analytics dashboard.">
+  <title>Student Record Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Student Record Explorer home">
+        <span class="brand-mark">SR</span>
+        <span><strong>Student<span class="brand-light">Hub</span></strong><small>RECORD EXPLORER</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#students"><span class="nav-icon">♙</span> Students</a>
+        <a class="nav-link" href="#analytics"><span class="nav-icon">▥</span> Analytics</a>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Small steps,<br>big progress.</strong>
+        <p>Keep student records organised and track learning progress in one place.</p>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span> Saved in this browser
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">STUDENT MANAGEMENT</div>
+          <h1>Good day! <span class="wave">✦</span></h1>
+          <p class="top-subtitle">Here’s what’s happening with your student records.</p>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" title="Switch theme" aria-label="Switch theme">☾</button>
+          <button class="button button-primary" id="topAddButton">＋ Add student</button>
+        </div>
+      </header>
+
+      <section id="overview" class="section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow">AT A GLANCE</div><h2>Overview</h2></div>
+          <span class="live-pill"><span class="status-dot"></span> Live summary</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon lavender">♙</span><span class="stat-caption">ALL RECORDS</span></div>
+            <div class="stat-value" id="totalStudents">0</div><div class="stat-foot">Students registered</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon mint">％</span><span class="stat-caption">CLASS AVERAGE</span></div>
+            <div class="stat-value"><span id="averageMark">0</span><small>/ 100</small></div><div class="stat-foot">Average marks</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon peach">↗</span><span class="stat-caption">HIGHEST MARK</span></div>
+            <div class="stat-value"><span id="highestMark">0</span><small>/ 100</small></div><div class="stat-foot" id="highestStudent">Top performance</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon blue">★</span><span class="stat-caption">A GRADE & ABOVE</span></div>
+            <div class="stat-value" id="topGradeCount">0</div><div class="stat-foot">Students scoring 80+</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="students" class="section-block">
+        <div class="section-heading">
+          <div><div class="eyebrow">RECORD MANAGEMENT</div><h2>Student records</h2></div>
+          <div class="heading-actions">
+            <button class="button button-soft" id="resetSampleButton">↺ Reset samples</button>
+            <button class="button button-soft" id="importButton">⇧ Import JSON</button>
+            <button class="button button-soft" id="exportButton">⇩ Export JSON</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
+          </div>
+        </div>
+
+        <div class="content-card form-card" id="formCard">
+          <div class="card-heading">
+            <div><h3 id="formTitle">Add a student</h3><p>Enter the details below to create a student record.</p></div>
+            <span class="form-tag">NEW RECORD</span>
+          </div>
+          <form id="studentForm">
+            <input type="hidden" id="editId">
+            <div class="form-grid">
+              <label>Student name<input id="studentName" type="text" placeholder="e.g. Asha Kumar" maxlength="60" required></label>
+              <label>Subject<input id="studentSubject" type="text" placeholder="e.g. Computer Science" maxlength="50" required></label>
+              <label>Mark (0–100)<input id="studentMark" type="number" placeholder="e.g. 92" min="0" max="100" step="1" required></label>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="button button-quiet" id="cancelEdit" hidden>Cancel</button>
+              <button type="submit" class="button button-primary" id="saveButton">＋ Add student</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="content-card table-card">
+          <div class="table-toolbar">
+            <div><h3>All students <span class="count-chip" id="visibleCount">0</span></h3><p>Search, filter and manage your records.</p></div>
+            <div class="filters">
+              <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search name or subject..." aria-label="Search students"></div>
+              <select id="gradeFilter" aria-label="Filter by grade"><option value="">All grades</option><option>A+</option><option>A</option><option>B</option><option>C</option><option>D</option><option>Needs practice</option></select>
+              <select id="sortSelect" aria-label="Sort students"><option value="newest">Newest first</option><option value="name">Name A–Z</option><option value="high">Highest mark</option><option value="low">Lowest mark</option></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>STUDENT</th><th>SUBJECT</th><th>MARK</th><th>GRADE</th><th>RESULT</th><th>PERFORMANCE</th><th>ACTIONS</th></tr></thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><strong>No students found</strong><p>Try another search or add a new student record.</p></div>
+          </div>
+          <div class="table-footer"><span id="tableFooterText">Showing 0 records</span><button class="text-button" id="exportCsvButton">Download CSV ↗</button></div>
+        </div>
+      </section>
+
+      <section id="analytics" class="section-block analytics-section">
+        <div class="section-heading"><div><div class="eyebrow">INSIGHTS</div><h2>Performance analytics</h2></div></div>
+        <div class="analytics-grid">
+          <article class="content-card chart-card">
+            <div class="card-heading"><div><h3>Subject-wise average</h3><p>Average marks grouped by subject.</p></div><span class="chart-icon">▥</span></div>
+            <div id="subjectChart" class="bar-chart"></div>
+          </article>
+          <article class="content-card grade-card">
+            <div class="card-heading"><div><h3>Grade distribution</h3><p>How the class is performing.</p></div><span class="chart-icon">◉</span></div>
+            <div id="gradeDistribution" class="grade-distribution"></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer"><span>StudentHub · Student Record Explorer</span><span>Built with HTML, CSS & JavaScript</span></footer>
+    </main>
+  </div>
+  <section id="printReport" aria-label="Student report"></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
